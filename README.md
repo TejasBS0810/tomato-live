@@ -9,7 +9,7 @@ Or: `pip install -r requirements.txt`, set the variables in `.env.example` (expo
 ## Test logins
 - Live: https://tomato-live-m0zw.onrender.com/docs
 - Logins: customer@tomato.test, restaurant@tomato.test, rider@tomato.test
-- Password: Tejas0810200
+- Password: b9a0db3a0a08f2f9
 
 The admin comes from `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 
