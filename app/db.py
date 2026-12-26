@@ -38,7 +38,7 @@ async def _init_conn(conn):
 
 async def connect():
     global pool, redis
-    pool = await asyncpg.create_pool(config.DATABASE_URL, min_size=2, max_size=20, init=_init_conn)
+    pool = await asyncpg.create_pool(config.DATABASE_URL, min_size=2, max_size=10, init=_init_conn)
     redis = aioredis.from_url(config.REDIS_URL, decode_responses=True)
     async with pool.acquire() as c, c.transaction():
         await c.execute("SELECT pg_advisory_xact_lock(1)")  # safe with several instances
