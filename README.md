@@ -7,8 +7,11 @@ Or: `pip install -r requirements.txt`, set the variables in `.env.example` (expo
 `uvicorn app.main:app`.
 
 ## Test logins
-Run `DEMO_PASSWORD=... python scripts/seed.py <url>`; the admin comes from `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
-TODO: list the live demo logins here.
+- Live: https://tomato-live-m0zw.onrender.com/docs
+- Logins: customer@tomato.test, restaurant@tomato.test, rider@tomato.test
+- Password: Tejas0810200
+
+The admin comes from `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 
 ## Flow
 create order -> pay (`/api/payments/mock/{id}`) -> restaurant ACCEPTED, READY -> rider pings, lists offers,
@@ -26,8 +29,10 @@ status, rider_location and eta_seconds.
     python scripts/simulate.py http://localhost:8000
 
 ## Feature status
-M1-M6 done. M7: tool-calling LLM with template fallback; rule-based delay reasons at `/api/ops/delays`.
+M1-M6 done. M7: template answers from real order data on the live link; LLM tool calling is in the code
+but not enabled. Rule-based delay reasons at `/api/ops/delays`.
 G1, G2 done. Rate limiting on login, order creation and support. Not done: batching by route, surge.
 
 ## AI usage log
-Claude generated the first version of the code, tests and docs. TODO: add what you reviewed and changed.
+Claude generated the code, tests and docs. I uploaded it, reduced the database pool size, deployed it on
+Render with Supabase, and ran the simulator (200 orders in Codespaces, 20 on the live link).
